@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Auto Report Scam CoinDesk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mut:#5b6472;--bd:#d9dde3;--ac:#d92d20;--ok:#067647}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--card:#181c23;--tx:#eef0f3;--mut:#9aa3b2;--bd:#2c323c;--ac:#f97066;--ok:#47cd89}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.lb{display:block;font-size:.8rem;font-weight:600;color:var(--mut);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+input[type=text],textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;font:inherit;font-size:.95rem}
+textarea{min-height:300px;resize:vertical}
+.r{display:flex;gap:8px;align-items:center;margin:0 0 6px;font-size:.92rem}
+.r span.s{margin-left:auto;font-size:.82rem;color:var(--mut)}
+.r span.s.ok{color:var(--ok)}.r span.s.er{color:var(--ac)}
+button{border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:700;background:var(--ac);color:#fff;cursor:pointer;width:100%;font-size:1rem}
+button:disabled{opacity:.5}
+#log{font-size:.85rem;color:var(--mut);margin-top:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>Auto Report Scam CoinDesk</h1>
+
+<div class="card">
+<span class="lb">Subjek</span>
+<input type="text" id="subj" value="URGENT: Investment scam impersonating CoinDesk Official Support on Telegram - https://t.me/official_coindesk_support523">
+</div>
+
+<div class="card">
+<span class="lb">Isi laporan</span>
+<textarea id="body">Hello Telegram Trust &amp; Safety Team and CoinDesk Team,
+
+My name is Rasit. I am a direct victim of an investment scam run through the Telegram account below, which falsely presents itself as CoinDesk's official support. I am sending this report to both Telegram and CoinDesk because the account is still active and uses CoinDesk's name and logo to deceive people.
+
+THE ACCOUNT
+- Link: https://t.me/official_coindesk_support523
+- Username: @official_coindesk_support523
+- Display name: Coindesk Official Support
+- Bio: "The Official Support Account Of CoinDesk In Telegram Not Fake"
+- Photo: CoinDesk's brand logo
+- Phone number on profile: +62 838 43383546
+
+Everything above is visible on the profile page itself.
+
+WHAT THE ACCOUNT DID
+1. It claimed to be the official support of CoinDesk, a recognized cryptocurrency media brand.
+2. It introduced a profitable investment project.
+3. Trusting the brand name, logo, and "Official" label, I invested all of my available funds.
+4. My funds were lost. Only about USD 150 remained.
+
+WHY THIS IS CLEAR IMPERSONATION
+- The name and logo of a real company are used with no verification.
+- The bio says "Not Fake". Genuine company accounts do not need to say this. Scam accounts use it to calm the doubts of people who suspect them.
+- The account targets people who want help from a crypto brand, which is exactly the audience most exposed to investment fraud.
+
+WHY IT NEEDS ACTION NOW
+The same name, logo, and wording remain public. Anyone searching for CoinDesk support can find this account and trust it as I did.
+
+REQUEST TO TELEGRAM
+Please review the account at the link above and apply the appropriate scam/fake label or restriction if you confirm the impersonation.
+
+REQUEST TO COINDESK
+1. Please confirm whether this account has any connection to CoinDesk. I believe it does not.
+2. If it does not, please support the report to Telegram so the account can be labeled or removed.
+3. If possible, please publish a warning on your official website and social media channels so other users are not deceived.
+
+I am willing to answer any questions from either team.
+
+Thank you for your time and for protecting your users and readers.
+
+Sincerely,
+Rasit</textarea>
+</div>
+
+<div class="card">
+<span class="lb">Penerima</span>
+<div id="rc"></div>
+</div>
+
+<button id="go">KIRIM SEKARANG</button>
+<div id="log"></div>
+</main>
+
+<script>
+/* ====== ISI 3 INI DARI AKUN EMAILJS (lihat petunjuk) ====== */
+var SERVICE_ID  = "ISI_SERVICE_ID";   // contoh: service_abc123
+var TEMPLATE_ID = "ISI_TEMPLATE_ID";  // contoh: template_xyz789
+var PUBLIC_KEY  = "ISI_PUBLIC_KEY";   // Account > General > Public Key
+/* ========================================================= */
+
+var R=[["abuse@telegram.org",1],["antiscam@telegram.org",1],["security@telegram.org",1],["support@telegram.org",1],["support@coindesk.com",1],["fraud@coindesk.com",1],["info@coindesk.com",0],["news@coindesk.com",0],["privacy@coindesk.com",0],["dmca@telegram.org",0],["report@phishing.gov.uk",0],["cert@cert.org",0],["info@cryptocompare.com",0]];
+var $=function(i){return document.getElementById(i)};
+var rc=$("rc");
+R.forEach(function(r,i){
+  var d=document.createElement("label");d.className="r";
+  var c=document.createElement("input");c.type="checkbox";c.id="c"+i;c.checked=!!r[1];
+  var s=document.createElement("span");s.id="s"+i;s.className="s";
+  d.appendChild(c);d.appendChild(document.createTextNode(r[0]));d.appendChild(s);rc.appendChild(d);
+});
+function st(i,t,k){var s=$("s"+i);s.textContent=t;s.className="s "+(k||"")}
+function send(to){
+  return fetch("https://api.emailjs.com/api/v1.0/email/send",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({service_id:SERVICE_ID,template_id:TEMPLATE_ID,user_id:PUBLIC_KEY,
+      template_params:{to_email:to,subject:$("subj").value,message:$("body").value}})
+  }).then(function(r){return r.text().then(function(t){if(!r.ok)throw new Error(t||r.status);return t})});
+}
+$("go").onclick=async function(){
+  if(PUBLIC_KEY.indexOf("ISI_")===0){$("log").textContent="Isi SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY dulu di bagian atas script.";return}
+  var b=$("go");b.disabled=true;b.textContent="MENGIRIM...";
+  var ok=0,fail=0;
+  for(var i=0;i<R.length;i++){
+    if(!$("c"+i).checked)continue;
+    st(i,"mengirim...");
+    try{await send(R[i][0]);st(i,"terkirim","ok");ok++}
+    catch(e){st(i,"gagal","er");fail++;$("log").textContent+=R[i][0]+": "+e.message+"\n"}
+    await new Promise(function(r){setTimeout(r,1200)});
+  }
+  b.disabled=false;b.textContent="KIRIM SEKARANG";
+  $("log").textContent="Selesai. Terkirim: "+ok+", gagal: "+fail+"\n"+$("log").textContent;
+};
+</script>
+</body>
+</html>
